@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>E-Commerce</title>
+
+<!-- IMPORTANT FOR MOBILE -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+#hea {
+    height: 10px;
+    width: 100%;
+    background-color: black;
+}
+
+#header {
+    height: auto;
+    background-color: #E3E6F3;
+    padding: 10px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.06);
+}
+
+#header ul {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+#header ul li {
+    list-style: none;
+}
+
+#header ul li a {
+    text-decoration: none;
+    margin: 8px;
+    font-family: Arial, sans-serif;
+}
+
+#container {
+    background-color: #E3E6F3;
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* LEFT */
+#cont1 {
+    width: 300px;
+}
+
+/* MAIN IMAGE */
+#ptd_big {
+    height: 250px;
+    width: 250px;
+    background-color: white;
+    margin: auto;
+    margin-top: 20px;
+    border-radius: 5px;
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.3);
+}
+
+#ptd_big img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* THUMBNAILS */
+#ptd_smal {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.sma2 {
+    height: 80px;
+    width: 80px;
+    margin: 5px;
+    border: 1px solid black;
+    cursor: pointer;
+}
+
+.sma2 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* RIGHT */
+#cont2 {
+    width: 450px;
+    margin-top: 40px;
+}
+
+#line {
+    display: none;
+}
+
+#content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+#content p {
+    font-size: 16px;
+}
+
+#content span {
+    color: blue;
+}
+
+#content select,
+#content input,
+#content button {
+    margin-top: 10px;
+}
+
+#content button {
+    background-color: black;
+    color: white;
+    padding: 5px 10px;
+}
+
+/* NEWSLETTER */
+#newsletter {
+    background-color: black;
+    color: white;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+#newsletter span {
+    color: #088178;
+}
+
+#newsletter input {
+    width: 100%;
+    max-width: 300px;
+    margin-top: 10px;
+    padding: 5px;
+}
+
+#newsletter button {
+    margin-top: 10px;
+    padding: 6px 20px;
+    border-radius: 10px;
+    border: 1px solid #088178;
+    background: black;
+    color: white;
+}
+
+#newsletter button:hover {
+    background: #088178;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+    #header ul {
+        justify-content: center;
+    }
+
+    #container {
+        padding: 10px;
+    }
+
+    #cont1, #cont2 {
+        width: 100%;
+        text-align: center;
+    }
+
+    #ptd_big {
+        width: 90%;
+        height: 250px;
+    }
+
+    #content {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="hea"></div>
+
+<div id="header">
+    <ul>
+        <li><a href="ecommerce.HTML">Home</a></li>
+        <li><a href="SHOP.HTML">Shop</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">🛒</a></li>
+    </ul>
+</div>
+
+<div id="container">
+
+    <div id="cont1">
+        <div id="ptd_big">
+            <img src="india.png" id="mainimg">
+        </div>
+
+        <div id="ptd_smal">
+            <div class="sma2">
+                <img src="india1.png" class="small-img">
+            </div>
+            <div class="sma2">
+                <img src="india2.png" class="small-img">
+            </div>
+            <div class="sma2">
+                <img src="india3.png" class="small-img">
+            </div>
+        </div>
+    </div>
+
+    <div id="cont2">
+        <div id="content">
+            <h4>Team India Jersey</h4>
+            <h4>Men's Fashion Jersey</h4>
+            <p>Colour: <span>Blue</span></p>
+            <h2>₹ 399</h2>
+
+            <select>
+                <option>Select size</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+                <option>XXL</option>
+            </select><br>
+
+            <input type="number" value="1">
+            <button>Add Cart</button>
+        </div>
+    </div>
+
+</div>
+
+<div id="newsletter">
+    <h2>Sign up for News Letter</h2>
+    <p>
+        Get E-mail updates about our latest shop and
+        <span>special offers</span>
+    </p>
+    <input type="text" placeholder="Enter your E Mail Id">
+    <br>
+    <button>Sign up</button>
+</div>
+
+<script>
+var mainimg = document.getElementById("mainimg");
+var smallimg = document.getElementsByClassName("small-img");
+
+for (let i = 0; i < smallimg.length; i++) {
+    smallimg[i].onclick = function () {
+        mainimg.src = this.src;
+    }
+}
+</script>
+
+</body>
+</html>

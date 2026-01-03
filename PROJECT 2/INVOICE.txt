@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice Generator</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        input { margin: 5px 0; padding: 5px; width: 300px; }
+        button { padding: 8px 15px; margin-top: 10px; }
+        .invoice { margin-top: 20px; border-top: 2px solid #000; padding-top: 10px; }
+    </style>
+</head>
+<body>
+
+<h2>Invoice Generator</h2>
+
+<!-- User Information -->
+<input type="text" id="name" placeholder="Customer Name"><br>
+<input type="email" id="email" placeholder="Email"><br>
+<input type="text" id="product" placeholder="Product Name"><br>
+<input type="number" id="price" placeholder="Price"><br>
+<input type="number" id="quantity" placeholder="Quantity"><br>
+
+<button onclick="generateInvoice()">Generate Invoice</button>
+
+<!-- Invoice Output -->
+<div class="invoice" id="invoice"></div>
+
+<script>
+function generateInvoice() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let product = document.getElementById("product").value;
+    let price = document.getElementById("price").value;
+    let quantity = document.getElementById("quantity").value;
+
+    let total = price * quantity;
+
+    document.getElementById("invoice").innerHTML = `
+        <h3>Invoice</h3>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Product:</strong> ${product}</p>
+        <p><strong>Price:</strong> $${price}</p>
+        <p><strong>Quantity:</strong> ${quantity}</p>
+        <h4>Total: $${total}</h4>
+    `;
+}
+</script>
+
+</body>
+</html>
